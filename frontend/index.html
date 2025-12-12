@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Recruiter Search</title></head>
+<body>
+<h1>Recruiter Search</h1>
+<input id="c"/><button onclick="search()">Search</button>
+<pre id="out"></pre>
+<script>
+async function search(){
+ let c=document.getElementById('c').value;
+ let r=await fetch('http://localhost:4000/api/search?company='+encodeURIComponent(c));
+ document.getElementById('out').textContent=await r.text();
+}
+</script>
+</body>
+</html>
